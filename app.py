@@ -10,7 +10,10 @@ number = st.text_input("Invoice number", value="INV-2026-001")
 vendor = st.text_input("Vendor", value="Example Supplier")
 if st.button("Check invoice"):
     r = check_invoice(subtotal, tax_rate, total, number, vendor)
-    st.success(r["verdict"]) if r["ok"] else st.warning(r["verdict"])
+    if r["ok"]:
+        st.success(r["verdict"])
+    else:
+        st.warning(r["verdict"])
     st.json(r)
 st.subheader("Duplicate check")
 raw = st.text_area("One per line: vendor,invoice_number", value="Example Supplier,INV-1\nExample Supplier,INV-1")
